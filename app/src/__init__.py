@@ -1,1 +1,1 @@
-from src.db.router import router as db_router  # noqa: F401
+from src.app.routers.org_router import router as org_router  # noqa: F401
