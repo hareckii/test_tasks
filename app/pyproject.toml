@@ -8,12 +8,37 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi[standard] (>=0.120.0,<0.121.0)",
+    "aiosqlite (>=0.21.0,<0.22.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)"
 ]
 
 [tool.poetry]
 packages = [{include = "app", from = "src"}]
 
 
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.14.2"
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length=80
+
+[tool.ruff.lint]
+
+# Включение правил для импортов
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort (сортировка импортов)
+    "UP", # pyupgrade
+    "ARG", # unused arguments
+    "COM", # commas
+    "ERA", # commented out code
+    "FBT", # boolean trap
+]
+
